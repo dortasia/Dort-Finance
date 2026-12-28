@@ -1,0 +1,38 @@
+<div class="formBox" style="max-width: 600px">
+    <h1 class="title">Terms &amp; Conditions</h1>
+    <p class="subtitle">Please review and accept our company policies to complete your account setup.</p>
+
+    <form class="form" (ngSubmit)="submit()">
+        @if (error) {
+            <div class="errorMessage" style="margin-bottom: 16px">{{ error }}</div>
+        }
+
+        <app-terms-content style="display: block; margin-bottom: 24px" />
+
+        <div class="checkboxWrapper" style="margin-bottom: 24px">
+            <label class="checkboxLabel" style="display: flex; align-items: flex-start; cursor: pointer">
+                <input
+                    type="checkbox"
+                    class="checkbox"
+                    [ngModel]="agreed"
+                    (ngModelChange)="onAgreedChange($event)"
+                    [ngModelOptions]="{ standalone: true }"
+                    style="margin-top: 2px; margin-right: 12px"
+                />
+                <span class="checkboxText">
+                    I agree to the Paynote and Dort Finance Terms &amp; Conditions and Privacy Policy.
+                </span>
+            </label>
+        </div>
+
+        <!-- Actions -->
+        <div class="formActions" style="justify-content: center; gap: 16px; margin-top: 16px">
+            <button appButton type="button" variant="secondary" pill class="nextBtn" (click)="back()" [disabled]="isPending">
+                Back
+            </button>
+            <button appButton type="submit" pill class="nextBtn" [disabled]="isPending || !agreed">
+                {{ isPending ? 'Completing...' : 'Complete Setup' }}
+            </button>
+        </div>
+    </form>
+</div>

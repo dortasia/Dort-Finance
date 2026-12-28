@@ -1,0 +1,368 @@
+<!-- 1. Card Top Header -->
+<header class="cardHeader">
+    <a routerLink="/login" class="logoLink" aria-label="Dort Finance Home">
+        <img
+            src="/app_logo/dort-finance-black-base.svg"
+            alt="Dort Finance"
+            width="147"
+            height="37"
+        />
+    </a>
+    <div class="headerSwitch">
+        Don't have an account?
+        <a routerLink="/create-new-account" class="headerSwitchLink">Create Account</a>
+    </div>
+</header>
+
+<!-- 2. Main Form Content -->
+<main class="cardCenter">
+    <div class="formBox">
+        <h1 class="formTitle">{{ title }}</h1>
+        <p class="formSubtitle">{{ subtitle }}</p>
+
+        @if (authMethod === 'email-otp') {
+            <form (ngSubmit)="handleSendEmailOtp()" class="formBody" novalidate>
+                @if (error) {
+                    <div class="formAlert formAlert--error" role="alert">
+                        <svg appIcon="Alert01Icon" [size]="18" class="alertIcon"></svg>
+                        <span>{{ error }}</span>
+                    </div>
+                }
+
+                @if (email) {
+                    <!-- Primary email known - show masked email + confirm input (with backup email option) -->
+                    <div style="margin-bottom: 24px">
+                        @if (hasBackupEmail && backupEmail) {
+                            <div
+                                style="
+                                    display: flex;
+                                    background: #f1f5f9;
+                                    padding: 4px;
+                                    border-radius: 12px;
+                                    margin-bottom: 16px;
+                                    gap: 4px;
+                                "
+                            >
+                                <button
+                                    type="button"
+                                    (click)="setBackupMode(false)"
+                                    [style.background]="!useBackupEmail ? '#ffffff' : 'transparent'"
+                                    [style.color]="!useBackupEmail ? 'var(--text-primary, #0f172a)' : 'var(--text-secondary, #64748b)'"
+                                    [style.fontWeight]="!useBackupEmail ? 600 : 500"
+                                    [style.boxShadow]="!useBackupEmail ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'"
+                                    style="
+                                        flex: 1;
+                                        padding: 8px 12px;
+                                        border-radius: 8px;
+                                        border: none;
+                                        font-size: 13px;
+                                        cursor: pointer;
+                                        transition: all 0.15s ease;
+                                    "
+                                >
+                                    Primary Email
+                                </button>
+                                <button
+                                    type="button"
+                                    (click)="setBackupMode(true)"
+                                    [style.background]="useBackupEmail ? '#ffffff' : 'transparent'"
+                                    [style.color]="useBackupEmail ? 'var(--text-primary, #0f172a)' : 'var(--text-secondary, #64748b)'"
+                                    [style.fontWeight]="useBackupEmail ? 600 : 500"
+                                    [style.boxShadow]="useBackupEmail ? '0 1px 3px rgba(0,0,0,0.08)' : 'none'"
+                                    style="
+                                        flex: 1;
+                                        padding: 8px 12px;
+                                        border-radius: 8px;
+                                        border: none;
+                                        font-size: 13px;
+                                        cursor: pointer;
+                                        transition: all 0.15s ease;
+                                    "
+                                >
+                                    Backup Email
+                                </button>
+                            </div>
+                        }
+
+                        <div
+                            style="
+                                color: #111;
+                                font-size: 15px;
+                                font-weight: 600;
+                                margin-bottom: 16px;
+                                text-align: center;
+                            "
+                        >
+                            {{ maskEmail(useBackupEmail ? backupEmail : email) }}
+                        </div>
+                        <app-input
+                            [label]="useBackupEmail ? 'Confirm Backup Email' : 'Confirm Primary Work Email'"
+                            type="email"
+                            name="confirmEmail"
+                            [placeholder]="
+                                useBackupEmail
+                                    ? 'Type your full backup email to confirm'
+                                    : 'Type your full primary work email to confirm'
+                            "
+                            [required]="true"
+                            [(ngModel)]="confirmEmail"
+                            [ngModelOptions]="{ standalone: true }"
+                            (ngModelChange)="error = null"
+                            [disabled]="loading"
+                        />
+                    </div>
+                } @else {
+                    <!-- No email in URL/session - let user enter it -->
+                    <div style="margin-bottom: 24px">
+                        <app-input
+                            #emailInput
+                            label="Email"
+                            type="email"
+                            name="email"
+                            autocomplete="email"
+                            placeholder="Enter your email address"
+                            leftIcon="Mail01Icon"
+                            [required]="true"
+                            [ngModel]="email"
+                            [ngModelOptions]="{ standalone: true }"
+                            (ngModelChange)="onEmailChange($event)"
+                            [error]="emailError"
+                            (blurred)="onEmailBlurLookup()"
+                            [disabled]="loading"
+                        />
+                    </div>
+                }
+
+                <button appButton type="submit" fullWidth pill [loading]="loading">Send OTP Code</button>
+
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        width: 100%;
+                        margin-top: 16px;
+                    "
+                >
+                    <a
+                        routerLink="/try-different-method"
+                        [queryParams]="tryDifferentMethodLink.params"
+                        style="
+                            color: var(--color-primary-600, #2563eb);
+                            text-decoration: none;
+                            font-size: 13.5px;
+                            font-weight: 500;
+                            text-align: left;
+                        "
+                        >Try different method</a
+                    >
+
+                    <a
+                        href="/login"
+                        (click)="goToLogin($event)"
+                        style="
+                            color: var(--text-secondary, #64748b);
+                            text-decoration: none;
+                            font-size: 13.5px;
+                            font-weight: 500;
+                            text-align: right;
+                        "
+                        >Use Password instead</a
+                    >
+                </div>
+            </form>
+        } @else if (authMethod === 'passkey') {
+            <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px">
+                @if (error) {
+                    <div class="formAlert formAlert--error" role="alert">
+                        <svg appIcon="Alert01Icon" [size]="18" class="alertIcon"></svg>
+                        <span>{{ error }}</span>
+                    </div>
+                }
+                <button
+                    appButton
+                    type="button"
+                    variant="primary"
+                    pill
+                    fullWidth
+                    [loading]="loading"
+                    (click)="handlePasskeyLogin()"
+                >
+                    Authenticate with Passkey
+                </button>
+                <a
+                    routerLink="/try-different-method"
+                    [queryParams]="tryDifferentMethodLink.params"
+                    style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        color: var(--text-secondary);
+                        text-decoration: none;
+                        font-size: var(--text-sm);
+                        margin-top: 8px;
+                    "
+                    >Use Different Method</a
+                >
+                <a
+                    href="/login"
+                    (click)="goToLogin($event)"
+                    style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        color: var(--text-secondary);
+                        text-decoration: none;
+                        font-size: var(--text-sm);
+                    "
+                    ><svg appIcon="ArrowLeft02Icon" [size]="16"></svg> Back to Login</a
+                >
+            </div>
+        } @else {
+            <!-- Only show Google & Passkey login when not using a specific auth method -->
+            @if (!authMethod) {
+                <div style="display: flex; flex-direction: column; gap: 10px; width: 100%">
+                    <button
+                        #googleBtn
+                        type="button"
+                        class="googleButton"
+                        (click)="handleGoogleSignIn()"
+                        [disabled]="googleLoading || loading"
+                        (mousemove)="handleGoogleMouseMove($event)"
+                        (mouseleave)="handleGoogleMouseLeave()"
+                        (mousedown)="handleGoogleMouseDown($event)"
+                        (mouseup)="handleGoogleMouseUp()"
+                        [style.transform]="googleTransform"
+                        [style.transition]="googleTransition"
+                    >
+                        <img
+                            src="third_party_logo/Google_Favicon_2025.svg"
+                            alt="Google"
+                            width="18"
+                            height="18"
+                        />
+                        <span>Continue With Google</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="googleButton"
+                        (click)="handleXentraSignIn()"
+                        [disabled]="googleLoading || loading"
+                    >
+                        <img
+                            src="/app_logo/xentra-bluelogo.svg"
+                            alt="Xentra People"
+                            width="18"
+                            height="18"
+                        />
+                        <span>Continue with Xentra People</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="googleButton"
+                        (click)="handlePasskeyLogin()"
+                        [disabled]="googleLoading || loading"
+                    >
+                        <svg
+                            appIcon="BiometricAccessIcon"
+                            [size]="20"
+                            style="color: var(--color-primary-600, #2563eb)"
+                        ></svg>
+                        <span>Login with Passkeys</span>
+                    </button>
+
+                    <button type="button" class="googleButton" (click)="handleEmailOtpLogin()" [disabled]="googleLoading || loading">
+                        <svg appIcon="Mail01Icon" [size]="20" style="color: var(--color-primary-600, #2563eb)"></svg>
+                        <span>Login with Email OTP</span>
+                    </button>
+                </div>
+
+                <div class="divider" role="separator">
+                    <span class="dividerLine"></span>
+                    <span class="dividerText">Or login with</span>
+                    <span class="dividerLine"></span>
+                </div>
+            }
+
+            <form (ngSubmit)="handleSubmit()" class="formBody" novalidate>
+                @if (error) {
+                    <div class="formAlert formAlert--error" role="alert">
+                        <svg appIcon="Alert01Icon" [size]="18" class="alertIcon"></svg>
+                        <span>{{ error }}</span>
+                    </div>
+                }
+
+                <app-input
+                    #emailInput
+                    label="Email"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="Enter your email address"
+                    leftIcon="Mail01Icon"
+                    [required]="true"
+                    [ngModel]="email"
+                    [ngModelOptions]="{ standalone: true }"
+                    (ngModelChange)="onEmailChange($event)"
+                    [error]="emailError"
+                    (blurred)="email && validateEmail(email)"
+                    (keyDown)="onEmailEnter($event)"
+                    [disabled]="loading"
+                />
+
+                <app-input
+                    #passwordInput
+                    label="Password"
+                    [type]="showPassword ? 'text' : 'password'"
+                    name="password"
+                    autocomplete="current-password"
+                    placeholder="Enter password"
+                    leftIcon="LockPasswordIcon"
+                    [rightIcon]="showPassword ? 'ViewOffSlashIcon' : 'ViewIcon'"
+                    (rightIconClick)="showPassword = !showPassword"
+                    [rightIconAriaLabel]="showPassword ? 'Hide password' : 'Show password'"
+                    [showRightIconOnHoverOnly]="true"
+                    [required]="true"
+                    [(ngModel)]="password"
+                    [ngModelOptions]="{ standalone: true }"
+                    [disabled]="loading"
+                />
+
+                <div class="formOptions">
+                    <label class="rememberMe">
+                        <input
+                            type="checkbox"
+                            class="checkbox"
+                            [(ngModel)]="rememberMe"
+                            [ngModelOptions]="{ standalone: true }"
+                        />
+                        <span class="rememberText">Remember Login</span>
+                    </label>
+
+                    <a routerLink="/forgot-password" class="forgotPasswordLink">Forgot Password</a>
+                </div>
+
+                <button appButton type="submit" fullWidth pill [loading]="loading">
+                    {{ authMethod === 'totp' ? 'Continue' : 'Login' }}
+                </button>
+            </form>
+        }
+    </div>
+</main>
+
+<!-- 3. Card Bottom Footer -->
+<footer class="cardFooter">
+    <div class="footerLeft">&#64;2026 Dort Finance</div>
+    <div class="footerCenter">Powered by Dort Asia</div>
+    <div class="footerRight">
+        <a href="#terms" class="footerLink" (click)="openTerms($event)">Terms &amp; Conditions</a>
+        &nbsp;|&nbsp;
+        <a href="#support" class="footerLink" (click)="openSupport($event)">Support</a>
+    </div>
+</footer>
+
+<app-legal-dialogs [(termsOpen)]="termsOpen" [(supportOpen)]="supportOpen" />

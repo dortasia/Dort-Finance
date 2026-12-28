@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Input Component Styles (old_hrms Input.module.css)
+   ========================================================================== */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.requiredMark {
+    color: #ef4444;
+}
+
+.inputWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.leftIcon {
+    position: absolute;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.input {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+    min-height: 52px;
+}
+
+.input--withLeftIcon {
+    padding-left: 46px;
+}
+
+.input--withRightIcon {
+    padding-right: 48px;
+}
+
+.rightAction {
+    position: absolute;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    transition:
+        color var(--transition-fast),
+        opacity var(--transition-fast);
+    z-index: 2;
+}
+
+.rightAction:hover {
+    color: var(--text-primary);
+}
+
+.rightAction:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.rightAction--hoverOnly {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.inputWrapper:hover .rightAction--hoverOnly,
+.inputWrapper:focus-within .rightAction--hoverOnly {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--border-focus);
+}
+
+.input--error {
+    border-color: var(--border-error);
+}
+
+.input--error:focus {
+    border-color: var(--border-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+.input:disabled {
+    /* disabled field: grey background (same grey as the active Settings menu item) */
+    background-color: #e2e5e9;
+    border-color: #e2e5e9;
+    color: #1c2b33;
+    cursor: not-allowed;
+}
+
+.error {
+    font-size: var(--text-xs);
+    color: var(--text-danger);
+}
+
+.hint {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+/* Custom Date Input Styling */
+.input[type='date']::-webkit-calendar-picker-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.input[type='date'] {
+    /* Prevent iOS/Safari from messing up date input appearance */
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* locked / read-only field: grey background so it is clearly not editable (after :disabled so it wins) */
+.input--locked,
+.input--locked:disabled,
+.input--locked:focus {
+    background-color: #e2e5e9;
+    border-color: #e2e5e9;
+    color: #1c2b33;
+    opacity: 1;
+    cursor: default;
+}

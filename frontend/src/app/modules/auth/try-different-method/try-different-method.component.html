@@ -1,0 +1,66 @@
+<header class="cardHeader">
+    <a routerLink="/login" class="logoLink" aria-label="Dort Finance Home">
+    <img src="/app_logo/dort-finance-black-base.svg" alt="Dort Finance" width="147" height="37" />
+</a>
+    <button type="button" (click)="handleBack()" class="headerBackLink">
+    <svg appIcon="ArrowLeft02Icon" [size]="18"></svg>
+    <span>Back</span>
+</button>
+</header>
+<main class="cardCenter">
+    <div class="formBox">
+    <h1 class="formTitle">Try Different Method</h1>
+    <p class="formSubtitle" style="margin-bottom: 32px">Try to Login With Different Method using the following Options</p>
+    <div class="methodList" style="min-height: 200px">
+    @if (!enabledMethods().loaded) {
+    <div style="display: flex; justify-content: center; align-items: center; height: 100%">
+        <span style="color: var(--text-secondary)">Loading methods...</span>
+    </div>
+} @else {
+    @if (enabledMethods().hasPasskeys) {
+        <a routerLink="/login" [queryParams]="paramsFor('passkey')" class="methodItem">
+            <span class="methodIcon">
+            <svg appIcon="Key01Icon" [size]="24"></svg>
+        </span>
+            <span class="methodText">Passkeys</span>
+        </a>
+    }
+    @if (enabledMethods().hasTotp) {
+        <a routerLink="/login" [queryParams]="paramsFor('totp')" class="methodItem">
+            <span class="methodIcon">
+            <svg appIcon="SmartPhone01Icon" [size]="24"></svg>
+        </span>
+            <span class="methodText">TOTP (Authenticator)</span>
+        </a>
+    }
+    @if (enabledMethods().hasMobile) {
+        <a routerLink="/login" [queryParams]="{ method: 'xentra-mobile' }" class="methodItem">
+            <span class="methodIcon">
+            <img src="/app_logo/dort-finance-colour-logo.svg" alt="Dort Finance Mobile" width="24" height="24" />
+        </span>
+            <span class="methodText">Dort Finance Mobile</span>
+        </a>
+    }
+    <!-- not in old_hrms (it only reached this screen through ?method=email-otp): a link to the e-mail code sign-in, where the verified backup e-mail can be chosen -->
+    @if (hasEmailCode()) {
+        <a routerLink="/login" [queryParams]="paramsFor('email-otp')" class="methodItem">
+            <span class="methodIcon">
+            <svg appIcon="Mail01Icon" [size]="24"></svg>
+        </span>
+            <span class="methodText">{{ enabledMethods().hasBackupEmail ? 'Email OTP / Backup Email' : 'Email OTP' }}</span>
+        </a>
+    }
+    @if (!hasAnyMethod()) {
+        <div style="text-align: center; color: var(--text-secondary); padding: 24px 0">No alternative login methods are enabled for this account.</div>
+    }
+}
+</div>
+</div>
+</main>
+<footer class="cardFooter">
+    <div class="footerLeft">&#64;2026 Dort Finance</div>
+    <div class="footerCenter">Powered by Dort Asia</div>
+    <div class="footerRight"><a href="#terms" class="footerLink" (click)="openTerms($event)">Terms &amp; Conditions</a>   <a href="#support" class="footerLink" (click)="openSupport($event)">Support</a></div>
+</footer>
+
+<app-legal-dialogs [(termsOpen)]="termsOpen" [(supportOpen)]="supportOpen" />

@@ -1,0 +1,161 @@
+<!-- 1. Header -->
+<header class="cardHeader">
+    <a routerLink="/login" class="logoLink" aria-label="Dort Finance Home">
+        <img
+            src="/app_logo/dort-finance-black-base.svg"
+            alt="Dort Finance"
+            width="147"
+            height="37"
+        />
+    </a>
+    <div class="headerSwitch">
+        Already had an account?
+        <a routerLink="/login" class="headerSwitchLink">Login</a>
+    </div>
+</header>
+
+<!-- 2. Main -->
+<main class="cardCenter">
+    <div class="formBox">
+        <h1 class="formTitle">Create New Account</h1>
+        <p class="formSubtitle">Provide Required Details to Setup your account</p>
+
+        <button
+            #googleBtn
+            type="button"
+            class="googleButton"
+            (click)="handleGoogleSignIn()"
+            [disabled]="googleLoading || loading"
+            (mousemove)="handleGoogleMouseMove($event)"
+            (mouseleave)="handleGoogleMouseLeave()"
+            (mousedown)="handleGoogleMouseDown($event)"
+            (mouseup)="handleGoogleMouseUp()"
+            [style.transform]="googleTransform"
+            [style.transition]="googleTransition"
+        >
+            <img src="third_party_logo/Google_Favicon_2025.svg" alt="Google" width="18" height="18" />
+            <span>Continue with Google</span>
+        </button>
+
+        <button
+            type="button"
+            class="googleButton"
+            style="margin-top: 10px"
+            (click)="handleXentraSignIn()"
+            [disabled]="googleLoading || loading"
+        >
+            <img src="/app_logo/xentra-bluelogo.svg" alt="Xentra People" width="18" height="18" />
+            <span>Continue with Xentra People</span>
+        </button>
+
+        <div class="divider" role="separator">
+            <span class="dividerLine"></span>
+            <span class="dividerText">Or register with</span>
+            <span class="dividerLine"></span>
+        </div>
+
+        <form (ngSubmit)="handleSubmit()" class="formBody" novalidate>
+            @if (error) {
+                <div class="formAlert formAlert--error" role="alert">{{ error }}</div>
+            }
+
+            <app-input
+                #fullNameInput
+                label="Full Name"
+                type="text"
+                name="fullName"
+                autocomplete="name"
+                placeholder="Enter your Full Name"
+                leftIcon="UserIcon"
+                [required]="true"
+                [(ngModel)]="fullName"
+                [ngModelOptions]="{ standalone: true }"
+                (keyDown)="onEnter($event, focusEmail)"
+                [disabled]="loading"
+            />
+
+            <app-input
+                #emailInput
+                label="Email"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="Enter your email address"
+                leftIcon="Mail01Icon"
+                [required]="true"
+                [ngModel]="email"
+                [ngModelOptions]="{ standalone: true }"
+                (ngModelChange)="onEmailChange($event)"
+                [error]="emailError"
+                (blurred)="email && validateEmail(email)"
+                (keyDown)="onEmailEnter($event)"
+                [disabled]="loading"
+            />
+
+            <div class="formRow">
+                <app-input
+                    #passwordInput
+                    label="Password"
+                    [type]="showPassword ? 'text' : 'password'"
+                    name="password"
+                    autocomplete="new-password"
+                    placeholder="Enter Password"
+                    [rightIcon]="showPassword ? 'ViewOffSlashIcon' : 'ViewIcon'"
+                    (rightIconClick)="showPassword = !showPassword"
+                    [rightIconAriaLabel]="showPassword ? 'Hide password' : 'Show password'"
+                    [showRightIconOnHoverOnly]="true"
+                    [required]="true"
+                    [(ngModel)]="password"
+                    [ngModelOptions]="{ standalone: true }"
+                    (keyDown)="onEnter($event, focusConfirmPassword)"
+                    [disabled]="loading"
+                />
+
+                <app-input
+                    #confirmPasswordInput
+                    label="Confirm Password"
+                    [type]="showConfirmPassword ? 'text' : 'password'"
+                    name="confirmPassword"
+                    autocomplete="new-password"
+                    placeholder="Confirm Password"
+                    [rightIcon]="showConfirmPassword ? 'ViewOffSlashIcon' : 'ViewIcon'"
+                    (rightIconClick)="showConfirmPassword = !showConfirmPassword"
+                    [rightIconAriaLabel]="showConfirmPassword ? 'Hide password' : 'Show password'"
+                    [showRightIconOnHoverOnly]="true"
+                    [required]="true"
+                    [(ngModel)]="confirmPassword"
+                    [ngModelOptions]="{ standalone: true }"
+                    [disabled]="loading"
+                />
+            </div>
+
+            <label class="termsAgreement">
+                <input
+                    type="checkbox"
+                    class="checkbox"
+                    [(ngModel)]="agreeTerms"
+                    [ngModelOptions]="{ standalone: true }"
+                />
+                <span class="termsText">
+                    I agree to the
+                    <a href="#terms" class="termsLink" (click)="openTerms($event)">Dort Finance Terms</a>
+                </span>
+            </label>
+
+            <button appButton type="submit" fullWidth pill [loading]="loading">Create Account</button>
+        </form>
+    </div>
+</main>
+
+<!-- 3. Footer -->
+<footer class="cardFooter">
+    <div class="footerLeft">&#64;2026 Dort Finance</div>
+    <div class="footerCenter">Powered by Dort Asia</div>
+    <div class="footerRight">
+        <a href="#terms" class="footerLink" (click)="openTerms($event)">Terms &amp; Conditions</a>
+        &nbsp;&nbsp;&nbsp;
+        <a href="#support" class="footerLink" (click)="openSupport($event)">Support</a>
+    </div>
+</footer>
+
+<app-legal-dialogs [(termsOpen)]="termsOpen" [(supportOpen)]="supportOpen" />

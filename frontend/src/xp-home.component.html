@@ -1,0 +1,118 @@
+<div class="finance-dashboard">
+    <header class="pageHeader">
+        <div>
+            <h1 class="pageTitle">Dashboard</h1>
+            <p class="pageGreeting">Manage your company accounts</p>
+        </div>
+        <div class="userChip">
+            <svg class="userChipAvatar" viewBox="0 0 48 48" aria-hidden="true">
+                <defs>
+                    <linearGradient id="home-avatar-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="2%" stop-color="#a7f3d0" />
+                        <stop offset="42%" stop-color="#10b981" />
+                        <stop offset="75%" stop-color="#00c25f" />
+                        <stop offset="100%" stop-color="#047857" />
+                    </linearGradient>
+                    <clipPath id="home-avatar-clip">
+                        <circle cx="24" cy="24" r="18" />
+                    </clipPath>
+                </defs>
+                <circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#home-avatar-ring)" stroke-width="3" />
+                @if (userAvatarUrl(); as avatarUrl) {
+                    <image [attr.href]="avatarUrl" x="6" y="6" width="36" height="36"
+                        preserveAspectRatio="xMidYMid slice" clip-path="url(#home-avatar-clip)" />
+                } @else {
+                    <circle cx="24" cy="24" r="18" fill="#e5e7eb" />
+                    <text x="24" y="24" text-anchor="middle" dominant-baseline="central">{{ userInitials() }}</text>
+                }
+            </svg>
+            <div class="userChipText">
+                <span class="userChipName">{{ userName() }}</span>
+                <span class="userChipRole">{{ userRole() }}</span>
+            </div>
+            <button class="bellBtn" type="button" disabled aria-label="Notifications unavailable">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12a2 2 0 0 0 4 0"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <section class="panel upcoming" aria-labelledby="upcoming-heading">
+        <header><h2 id="upcoming-heading">Upcoming Payments</h2><small>Sample data</small></header>
+        <ul class="payment-strip">
+            @for (payment of payments; track $index) {
+                <li><span class="asset payment-icon" [class]="payment.icon" aria-hidden="true"></span>
+                    <div>{{ payment.label }}<strong><small>S$</small> {{ payment.amount }}</strong></div>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <div class="dashboard-columns">
+        <div class="column">
+            <section class="panel bank" aria-labelledby="bank-heading">
+                <header><h2 id="bank-heading">Banks</h2><a href="#banks">Show All</a></header>
+                <div class="bank-stack" role="img" aria-label="Sample DBS bank card">
+                    <span class="asset card-back"></span><span class="asset card-front"></span>
+                </div>
+                <ul class="bank-links">
+                    <li><a href="#banks"><span class="asset add-card"></span>Add Cards</a></li>
+                    <li><a href="#banks"><span class="asset bank-transactions"></span>Show Bank Transactions</a></li>
+                    <li><a href="#banks"><span class="asset edit-bank"></span>Edit Bank Details</a></li>
+                    <li><a href="#banks"><span class="asset bank-settings"></span>Set Configurations</a></li>
+                </ul>
+                <div class="actions bank-actions">
+                    <a class="action" href="#banks">Manage Bank</a><a class="action primary" href="#banks">Add Bank</a>
+                </div>
+            </section>
+            <section class="panel" aria-labelledby="categories-heading">
+                <header><h2 id="categories-heading">Payment Categories</h2><a href="#expenses">View All</a></header>
+                <div class="category-summary"><span class="asset category-icon" aria-hidden="true"></span>Employee Payments <strong>S$ 21,500</strong></div>
+            </section>
+        </div>
+
+        <div class="column">
+            <div class="balances">
+                <section class="panel balance" aria-labelledby="balance-heading">
+                    <h2 id="balance-heading">Balance Amount</h2>
+                    <p><strong>29,475.00</strong> <small>SGD</small></p>
+                    <div class="actions"><a class="action primary" href="#expenses">+ Expense</a><a class="action secondary" href="#invoices">Generate Invoice</a></div>
+                </section>
+                <section class="panel stat income" aria-labelledby="income-heading">
+                    <h2 id="income-heading">Income</h2><p>26,756.00 <small>SGD</small></p>
+                    <span class="asset chart" aria-hidden="true"></span>
+                </section>
+                <section class="panel stat spent" aria-labelledby="spent-heading">
+                    <h2 id="spent-heading">Spent</h2><p>8,548.00 <small>SGD</small></p>
+                    <span class="asset chart" aria-hidden="true"></span>
+                </section>
+            </div>
+
+            <section class="panel" aria-labelledby="employees-heading">
+                <header><h2 id="employees-heading">Employees</h2></header>
+                <ul class="employee-strip">
+                    <li><a href="#people"><span class="employee-link" aria-hidden="true">+</span>Add</a></li>
+                    @for (employee of employees; track employee.name) {
+                        <li><span class="avatar" [class]="employee.photo" aria-hidden="true">{{ employee.photo ? "" : employee.initials }}</span>{{ employee.name }}</li>
+                    }
+                </ul>
+            </section>
+
+            <section class="panel transactions" aria-labelledby="transactions-heading">
+                <header><h2 id="transactions-heading">Recent Transactions Entries</h2><input type="search" aria-label="Search Transaction" placeholder="Search Transaction" #transactionSearch (input)="search.set(transactionSearch.value)"></header>
+                @for (transaction of visibleTransactions(); track transaction.title) {
+                    <div class="transaction-row">
+                        <span class="asset" [class]="transaction.icon" aria-hidden="true"></span>
+                        <div>{{ transaction.title }}<small>{{ transaction.detail }}</small></div>
+                        <div>Wed, 27 April 2023<small>1:05 PM</small></div>
+                        <div>DBS<small>Acc : 6066</small></div>
+                        <div [class.debit]="transaction.amount.startsWith('-')" [class.credit]="transaction.amount.startsWith('+')">
+                            {{ transaction.amount }} <small>SGD</small>
+                        </div>
+                    </div>
+                } @empty {
+                    <p>No matching transactions.</p>
+                }            </section>
+        </div>
+    </div>
+</div>

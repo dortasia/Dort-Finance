@@ -1,0 +1,21 @@
+CREATE SCHEMA IF NOT EXISTS dort;
+
+CREATE TABLE IF NOT EXISTS dort.settings (
+    key text PRIMARY KEY,
+    value text NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS dort.users (
+    id text PRIMARY KEY,
+    data jsonb NOT NULL CHECK (jsonb_typeof(data) = 'object')
+);
+CREATE UNIQUE INDEX IF NOT EXISTS users_email_unique ON dort.users (lower(data->>'email'));
+
+CREATE TABLE IF NOT EXISTS dort.sessions (
+    id text PRIMARY KEY,
+    data jsonb NOT NULL CHECK (jsonb_typeof(data) = 'object')
+);
+CREATE TABLE IF NOT EXISTS dort.refresh_tokens (LIKE dort.sessions INCLUDING DEFAULTS INCLUDING CONSTRAINTS INCLUDING INDEXES);
+CREATE TABLE IF NOT EXISTS dort.onboarding (LIKE dort.sessions INCLUDING DEFAULTS INCLUDING CONSTRAINTS INCLUDING INDEXES);
+CREATE TABLE IF NOT EXISTS dort.security_logs (LIKE dort.sessions INCLUDING DEFAULTS INCLUDING CONSTRAINTS INCLUDING INDEXES);
+CREATE TABLE IF NOT EXISTS dort.files (LIKE dort.sessions INCLUDING DEFAULTS INCLUDING CONSTRAINTS INCLUDING INDEXES);

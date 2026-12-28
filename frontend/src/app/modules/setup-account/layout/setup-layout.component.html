@@ -1,0 +1,91 @@
+<div class="container">
+    <div class="contentWrapper">
+        <!-- Sidebar synopsis card -->
+        <div class="sidebarCard">
+            <ul class="stepList">
+                @for (step of steps; track step.id; let i = $index) {
+                    <li
+                        class="stepItem"
+                        [class.active]="i === activeIndex()"
+                        (click)="go(step.path)"
+                        style="cursor: pointer"
+                    >
+                        <svg [appIcon]="step.icon" [size]="18" class="stepIcon"></svg>
+                        {{ step.label }}
+                    </li>
+                }
+            </ul>
+
+            <button type="button" class="backToLogin" (click)="backToLogin()">
+                <svg appIcon="ArrowLeft02Icon" [size]="16"></svg>
+                Back to Login
+            </button>
+        </div>
+
+        <!-- Main card -->
+        <div class="mainCardWrapper">
+            <div class="mainCard">
+                <header class="header">
+                    <a routerLink="/setup-account" class="logoLink" aria-label="Dort Finance Home">
+                        <img
+                            src="/app_logo/dort-finance-black-base.svg"
+                            alt="Dort Finance"
+                            width="140"
+                            height="37"
+                            class="logo"
+                        />
+                    </a>
+                    <a href="#" class="useOfOnboarding">Current Phase (Phase {{ activeIndex() + 1 }})</a>
+                </header>
+
+                <main class="body">
+                    <router-outlet />
+                </main>
+
+                <footer class="footer">
+                    <div class="footerLeft">&#64;2026 Paynote</div>
+                    <div class="footerCenter">Powered by Dort Finance</div>
+                    <div class="footerRight">
+                        <a href="#terms" class="footerLink" (click)="openTerms($event)">Terms &amp; Conditions</a>
+                        &nbsp;|&nbsp;
+                        <a href="#support" class="footerLink" (click)="openSupport($event)">Support</a>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    @if (termsOpen()) {
+        <!-- Read-only Terms & Conditions (text only) -->
+        <div class="termsOverlay" (click)="closeTerms()">
+            <div
+                class="termsModal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="termsModalTitle"
+                (click)="$event.stopPropagation()"
+            >
+                <header class="header">
+                    <img
+                        src="/app_logo/dort-finance-black-base.svg"
+                        alt="Dort Finance"
+                        width="140"
+                        height="37"
+                        class="logo"
+                    />
+                    <button type="button" class="termsClose" aria-label="Close" (click)="closeTerms()">
+                        <svg [appIcon]="'Cancel01Icon'" [size]="18"></svg>
+                    </button>
+                </header>
+
+                <div class="formBox termsModalBody">
+                    <h1 class="title" id="termsModalTitle">Terms &amp; Conditions</h1>
+                    <p class="subtitle">Please review and accept our company policies to complete your account setup.</p>
+                    <app-terms-content maxHeight="min(380px, 50vh)" [showAgreementNote]="false" />
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<app-legal-dialogs [(supportOpen)]="supportOpen" />

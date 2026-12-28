@@ -1,0 +1,115 @@
+<div class="formBox" style="max-width: 600px">
+    <h1 class="title">Setup Your Account</h1>
+    <p class="subtitle">Provide the Details to Onboard your Company</p>
+
+    <div style="text-align: center; margin-bottom: 8px; color: var(--text-secondary); font-size: 14px; font-weight: 500">
+        Upload your Profile Pictures
+    </div>
+
+    <!-- Upload section -->
+    <div class="uploadSection">
+        <!-- Company logo -->
+        <div class="uploadCardContainer">
+            <div
+                class="uploadBox"
+                [class.dragOver]="isDraggingLogo"
+                [class.hasImage]="!!companyLogo"
+                (click)="onBoxClick('companyLogo')"
+                (dragover)="onDragOver($event, 'companyLogo')"
+                (dragleave)="onDragLeave('companyLogo')"
+                (drop)="onDrop($event, 'companyLogo')"
+                role="button"
+                tabindex="0"
+            >
+                <input
+                    #logoInput
+                    type="file"
+                    accept="image/png, image/jpeg, image/jpg"
+                    style="display: none"
+                    (click)="$event.stopPropagation()"
+                    (change)="onFileChange($event, 'companyLogo')"
+                />
+                <div class="uploadAvatarCircle">
+                    @if (companyLogo) {
+                        <img [src]="companyLogo" alt="Company Logo Preview" class="uploadAvatarPreview" />
+                    } @else {
+                        <svg appIcon="Building03Icon" [size]="34" color="var(--text-muted)"></svg>
+                    }
+                </div>
+                <span class="uploadActionText">{{ companyLogo ? 'Edit' : 'Upload' }}</span>
+            </div>
+            <span class="uploadCardLabel">Company Logo</span>
+        </div>
+
+        <!-- User profile -->
+        <div class="uploadCardContainer">
+            <div
+                class="uploadBox"
+                [class.dragOver]="isDraggingProfile"
+                [class.hasImage]="!!userProfile"
+                (click)="onBoxClick('userProfile')"
+                (dragover)="onDragOver($event, 'userProfile')"
+                (dragleave)="onDragLeave('userProfile')"
+                (drop)="onDrop($event, 'userProfile')"
+                role="button"
+                tabindex="0"
+            >
+                <input
+                    #profileInput
+                    type="file"
+                    accept="image/png, image/jpeg, image/jpg"
+                    style="display: none"
+                    (click)="$event.stopPropagation()"
+                    (change)="onFileChange($event, 'userProfile')"
+                />
+                <div class="uploadAvatarCircle">
+                    @if (userProfile) {
+                        <img [src]="userProfile" alt="User Profile Preview" class="uploadAvatarPreview" />
+                    } @else {
+                        <svg appIcon="UserIcon" [size]="34" color="var(--text-muted)"></svg>
+                    }
+                </div>
+                <span class="uploadActionText">{{ userProfile ? 'Edit' : 'Upload' }}</span>
+            </div>
+            <span class="uploadCardLabel">User Profile</span>
+        </div>
+    </div>
+
+    <!-- Instructions / hints -->
+    <div class="uploadHelpTextContainer">
+        <p class="uploadHelpText">Click or Drag and Drop your File into the designated Card</p>
+        <p class="uploadHelpText">Accepted File Formats : png, jpeg, jpg</p>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="formActions" style="justify-content: center; gap: 16px; margin-top: 16px">
+        <button appButton type="button" variant="secondary" pill class="nextBtn" (click)="back()">Back</button>
+        <button appButton type="button" pill class="nextBtn" (click)="next()" [disabled]="isPending">
+            {{ isPending ? 'Saving...' : 'Next' }}
+        </button>
+    </div>
+</div>
+
+@if (cropModalOpen && currentImage) {
+    <div class="modalOverlay" (click)="onOverlayClick($event)">
+        <div class="modalContent">
+            <div class="modalHeader">
+                <span class="modalTitle">Adjust Photo</span>
+                <button type="button" class="closeButton" (click)="cropModalOpen = false" aria-label="Close">
+                    <svg appIcon="Cancel01Icon" [size]="24"></svg>
+                </button>
+            </div>
+            <div class="modalBody">
+                <app-image-cropper #cropper [image]="currentImage" />
+            </div>
+            <div class="modalControls">
+                <button type="button" class="controlButton" (click)="cropper.rotate()">Rotate</button>
+                <button type="button" class="controlButton" (click)="cropper.flip()">Flip</button>
+            </div>
+            <div class="modalFooter">
+                <button appButton type="button" variant="secondary" pill (click)="changeImage()">Change image</button>
+                <button appButton type="button" pill (click)="confirmCrop()">Confirm</button>
+            </div>
+        </div>
+    </div>
+}

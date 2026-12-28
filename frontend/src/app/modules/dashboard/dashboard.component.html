@@ -1,0 +1,192 @@
+@if (showIntro()) {
+    <div class="dashboardIntroOverlay" role="status" aria-live="polite" aria-label="Loading workspace">
+        <div class="dashboardIntroCard">
+            <img src="/app_logo/dort-finance-colour-logo.svg" alt="" width="36" height="36" class="dashboardIntroLogo" />
+            <div class="dashboardIntroSpinner" aria-hidden="true"></div>
+            <p class="dashboardIntroText">Preparing your workspace</p>
+        </div>
+    </div>
+}
+<div class="layoutContainer" [class.sidebar-collapsed]="sidebarCollapsed()" [class.intro-hidden]="showIntro()" [class.spring-pop]="springPop()">
+    <aside class="sidebar" aria-label="Dort Finanace sidebar">
+        <div class="sidebar-header">
+            <a class="brand" routerLink="/dashboard" (click)="goHome($event)" aria-label="Dort Finance home">
+                <img src="/app_logo/dort-finance-white-base.svg" alt="Dort Finance" width="2676" height="710">
+            </a>
+            <button
+                class="sidebar-toggle"
+                type="button"
+                [attr.aria-expanded]="!sidebarCollapsed()"
+                [attr.aria-label]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+                [title]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+                (click)="sidebarCollapsed.set(!sidebarCollapsed())"
+            >
+                @if (sidebarCollapsed()) {
+                    <span class="brand-mark" aria-hidden="true">
+                        <img src="/app_logo/dort-finance-white-base.svg" alt="">
+                    </span>
+                }
+                <svg class="panel-icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12C2.5 7.52166 2.5 5.28248 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088Z"/>
+                    <path d="M9 21.5V2.5"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav" aria-label="Categories">
+            <p class="sidebar-label nav-heading" aria-hidden="true">Categories</p>
+            <ul class="sidebar-list">
+                <li>
+                    <a
+                        routerLink="/dashboard"
+                        (click)="goHome($event)"
+                        class="sidebar-item nav-item"
+                        [attr.aria-current]="currentCategory() ? null : 'page'"
+                        aria-label="Dashboard"
+                        title="Dashboard"
+                    >
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z"/>
+                            <path d="M15 21.5V16.5C15 15.0858 15 14.3787 14.5607 13.9393C14.1213 13.5 13.4142 13.5 12 13.5C10.5858 13.5 9.87868 13.5 9.43934 13.9393C9 14.3787 9 15.0858 9 16.5V21.5"/>
+                        </svg>
+                        <span class="sidebar-label">Dashboard</span>
+                    </a>
+                </li>
+                @for (category of categories; track category.id) {
+                    <li>
+                        <button
+                            type="button"
+                            class="sidebar-item nav-item"
+                            [attr.aria-current]="activeCategory() === category.id ? 'page' : null"
+                            [attr.aria-label]="category.label"
+                            [attr.title]="sidebarCollapsed() ? category.label : null"
+                            (click)="selectCategory(category.id)"
+                        >
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                @switch (category.id) {
+                                    @case ('invoices') {
+                                        <rect x="5" y="3" width="14" height="18" rx="2"/>
+                                        <path d="M8 7h8M8 11h3m3 0h2m-8 4h3m3 0h2"/>
+                                    }
+                                    @case ('projects') {
+                                        <path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l1.8 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/>
+                                    }
+                                    @case ('expenses') {
+                                        <path d="M6 3.5h12a1 1 0 0 1 1 1V20l-2.3-1.4-2.35 1.4-2.35-1.4-2.35 1.4-2.35-1.4L5 20V4.5a1 1 0 0 1 1-1Z"/>
+                                        <path d="M9 8.5h6M9 12.5h6M9 16.5h3.5"/>
+                                    }
+                                    @case ('people') {
+                                        <circle cx="9.5" cy="8" r="3.25"/>
+                                        <path d="M3.5 19.5a6 6 0 0 1 12 0"/>
+                                        <circle cx="16.5" cy="9" r="2.25"/>
+                                        <path d="M16.5 14a4.5 4.5 0 0 1 4 4.5"/>
+                                    }
+                                    @case ('banks') {
+                                        <path d="M3.5 9.5 12 4.5l8.5 5H3.5z"/>
+                                        <path d="M6 12v5.5M10 12v5.5M14 12v5.5M18 12v5.5M3.5 20h17"/>
+                                    }
+                                    @case ('payroll') {
+                                        <rect x="3.5" y="5" width="17" height="14" rx="3"/>
+                                        <path d="M7.5 10h9M7.5 14h6"/>
+                                    }
+                                    @case ('assets') {
+                                        <path d="M12 3.5 19.5 7.75v8.5L12 20.5l-7.5-4.25v-8.5z"/>
+                                        <path d="M4.5 7.75 12 12l7.5-4.25M12 12v8.5"/>
+                                    }
+                                    @case ('analytics') {
+                                        <path d="M4 19.5h16"/>
+                                        <rect x="5.5" y="11.5" width="3" height="5.5" rx="0.9"/>
+                                        <rect x="10.5" y="7.5" width="3" height="9.5" rx="0.9"/>
+                                        <rect x="15.5" y="4.5" width="3" height="12.5" rx="0.9"/>
+                                    }
+                                }
+                            </svg>
+                            <span class="sidebar-label">{{ category.label }}</span>
+                        </button>
+                    </li>
+                }
+            </ul>
+        </nav>
+        <div class="bottomSection" role="group" aria-label="Company settings">
+            <div class="bottomNavGroup">
+                <button type="button" class="sidebar-item nav-item" aria-label="Subscription" title="Subscription" disabled>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9L6.6 20l1-6.1-4.4-4.3 6.1-.9L12 3.2Z"/>
+                    </svg>
+                    <span class="sidebar-label">Subscription</span>
+                    <span class="proBadge">PRO</span>
+                </button>
+                <button type="button" class="sidebar-item nav-item" aria-label="Help and Support" title="Help & Support" (click)="supportOpen.set(true)">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="9.5"/>
+                        <path d="M9.5 9.25a2.5 2.5 0 0 1 4.9.75c0 1.6-2.4 2.1-2.4 3.5"/>
+                        <circle cx="12" cy="17" r="0.5" fill="currentColor"/>
+                    </svg>
+                    <span class="sidebar-label">Help &amp; Support</span>
+                </button>
+            </div>
+            <button type="button" class="companyCard" [attr.aria-label]="'Company Profile, ' + companyName()" title="Company Profile" disabled>
+                <span
+                    class="companyLogoBox"
+                    [style.background-image]="companyLogoUrl() ? 'url(' + companyLogoUrl() + ')' : null"
+                    [style.background-size]="companyLogoUrl() ? 'cover' : null"
+                    aria-hidden="true"
+                ></span>
+                <span class="companyInfo">
+                    <span class="companyName">{{ companyName() }}</span>
+                    <span class="companySector">{{ companySector() }}</span>
+                </span>
+            </button>
+        </div>
+    </aside>
+    <main class="mainContent">
+        @if (currentCategory(); as category) {
+        <div class="payroll-content">
+        <header>
+            <div>
+                <h1>{{ category.id === 'payroll' ? 'Payroll runs' : category.label }}</h1>
+                <p>{{ category.subtitle }}</p>
+            </div>
+            @if (activeCategory() === 'payroll') {
+                <button type="button" (click)="refresh()" [disabled]="loading()">Refresh</button>
+            }
+        </header>
+
+        @if (activeCategory() === 'payroll') {
+            @if (loading() || failed()) {
+                <p class="state" role="status">{{ loading() ? 'Loading payroll runs?' : 'Could not reach the Dort Finanace API.' }}</p>
+            } @else {
+                <dl class="metrics">
+                    <div><dt>Payroll runs</dt><dd>{{ runs().length }}</dd></div>
+                    <div><dt>Employees</dt><dd>{{ employees() }}</dd></div>
+                    <div><dt>In review</dt><dd>{{ inReview() }}</dd></div>
+                </dl>
+                <section class="register" aria-labelledby="run-list">
+                    <h2 id="run-list">Recent runs</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Run</th><th>Period</th><th>Team</th><th>Employees</th><th>Status</th></tr></thead>
+                            <tbody>
+                                @for (run of runs(); track run.id) {
+                                    <tr><td>{{ run.id }}</td><td>{{ run.period }}</td><td>{{ run.team }}</td>
+                                    <td>{{ run.employees }}</td><td><span [class.in-review]="run.status === 'In review'">{{ run.status }}</span></td></tr>
+                                } @empty {
+                                    <tr><td colspan="5">No payroll runs yet.</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            }
+        } @else {
+            <section class="empty-panel" aria-labelledby="category-view-heading">
+                <h2 id="category-view-heading">{{ category.emptyTitle }}</h2>
+                <p class="empty-copy">{{ category.emptyMessage }}</p>
+            </section>
+        }
+        </div>
+        } @else {
+            <app-xp-home />
+        }
+    </main>
+</div>
+<app-legal-dialogs [(supportOpen)]="supportOpen" />

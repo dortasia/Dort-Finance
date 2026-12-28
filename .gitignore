@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+.env
+.env.*
+!.env.example
+*.log
+backend/data/
+backend/target/
+frontend/.github/modernize/.runtime/

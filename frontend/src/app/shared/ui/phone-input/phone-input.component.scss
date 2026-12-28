@@ -1,0 +1,215 @@
+:host {
+    display: block;
+    position: relative;
+    width: 100%;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+
+.wrapper {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 52px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    transition: border-color var(--transition-fast);
+}
+
+.wrapper:focus-within {
+    border-color: var(--border-focus);
+}
+
+.wrapper.disabled {
+    opacity: 0.5;
+    background-color: var(--bg-muted);
+}
+
+.wrapper.hasError {
+    border-color: var(--border-error);
+}
+
+.error {
+    font-size: var(--text-xs);
+    color: var(--text-danger);
+}
+
+/* dense forms (Edit Employee): same field, 38px high like its neighbours */
+.wrapper.compact {
+    min-height: 38px;
+    border-radius: 8px;
+    border-color: #cbd5e1;
+}
+
+.wrapper.compact:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.wrapper.compact .countryBtn {
+    padding: 0 8px 0 10px;
+    border-radius: 8px 0 0 8px;
+}
+
+.wrapper.compact .phoneInput {
+    padding: 0 12px;
+    font-size: 13px;
+    border-radius: 0 8px 8px 0;
+}
+
+.countryBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px 0 14px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border-default);
+    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+    cursor: pointer;
+    flex-shrink: 0;
+    color: var(--text-primary);
+}
+
+.countryBtn:hover:not(:disabled) {
+    background-color: var(--bg-muted);
+}
+
+.countryBtn:disabled {
+    cursor: not-allowed;
+}
+
+.dialCode {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.chevron {
+    color: var(--text-muted);
+}
+
+.flagImg {
+    border-radius: 2px;
+    object-fit: cover;
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+    display: block;
+}
+
+.phoneInput {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 14px;
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--text-primary);
+    background: transparent;
+    border: none;
+    border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+}
+
+.phoneInput:focus {
+    outline: none;
+}
+
+.phoneInput::placeholder {
+    color: var(--text-muted);
+}
+
+.countryList {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 320px;
+    max-width: calc(var(--app-viewport-width) - 48px);
+    max-height: 260px;
+    overflow-y: auto;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+    margin-top: 4px;
+    list-style: none;
+    padding: 0 0 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.countryList.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.searchRow {
+    position: sticky;
+    top: 0;
+    padding: 8px 12px;
+    background-color: var(--bg-surface);
+    z-index: 1;
+}
+
+.search {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+}
+
+.search:focus {
+    outline: none;
+    border-color: var(--border-focus);
+}
+
+.countryItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.countryItem:hover,
+.countryItem.selected {
+    background-color: var(--bg-muted);
+}
+
+.countryName {
+    flex: 1;
+}
+
+.countryDial {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.noResults {
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+}

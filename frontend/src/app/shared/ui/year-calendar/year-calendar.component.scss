@@ -1,0 +1,258 @@
+.calendarContainer {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  padding: 16px 18px;
+  user-select: none;
+  font-family: inherit;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+
+.monthYearBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.monthYearBtn:hover {
+  background-color: var(--bg-muted);
+  border-color: var(--border-default);
+}
+
+.chevronIcon {
+  color: var(--text-secondary);
+  transition: transform 0.2s ease;
+}
+
+.navControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.navBtn:hover:not(:disabled) {
+  background-color: var(--bg-muted);
+  color: var(--text-primary);
+  border-color: var(--border-hover, var(--border-default));
+}
+
+.navBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: transparent;
+}
+
+/* Weekday header */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  font-size: 12px;
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Days Grid - Decongested with plenty of breathing room */
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px 6px;
+}
+
+.dayCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 100%;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-weight: var(--font-normal);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.dayCell:hover:not(:disabled):not(.selected) {
+  background-color: var(--bg-muted);
+}
+
+.dayCell.outside {
+  color: var(--text-muted);
+  opacity: 0.35;
+}
+
+.dayCell.today:not(.selected) {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary);
+}
+
+.dayCell.today:not(.selected)::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+}
+
+/* Selected Day: Crisp primary stroke, subtle tint, NO BLURRY GLOW */
+.dayCell.selected {
+  background-color: rgba(0, 102, 255, 0.08);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: var(--font-semibold);
+  box-shadow: none;
+}
+
+.dayCell:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* Year & Month Selection View - Spacious and Decongested */
+.viewContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 270px;
+}
+
+.viewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.viewTitle {
+  font-size: 15px;
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--text-link);
+  font-size: 13px;
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-md);
+  transition: opacity 0.15s ease;
+}
+
+.backBtn:hover {
+  text-decoration: underline;
+}
+
+.yearsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 8px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+/* Custom sleek scrollbar for years list */
+.yearsGrid::-webkit-scrollbar {
+  width: 5px;
+}
+.yearsGrid::-webkit-scrollbar-track {
+  background: transparent;
+}
+.yearsGrid::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-full);
+}
+
+.yearBtn, .monthBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  font-size: 14px;
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.yearBtn:hover:not(:disabled), .monthBtn:hover:not(:disabled) {
+  background: var(--bg-muted);
+  border-color: var(--border-hover, var(--border-default));
+}
+
+/* Selected Year/Month: Crisp stroke, clear text, NO BLURRY GLOW */
+.yearBtn.active, .monthBtn.active {
+  background-color: rgba(0, 102, 255, 0.08);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: var(--font-semibold);
+  box-shadow: none;
+}
+
+.yearBtn:disabled, .monthBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.monthsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 10px;
+  padding: 4px 2px;
+}

@@ -1,0 +1,68 @@
+<div class="field">
+    @if (label()) {
+        <label [attr.for]="inputId()" class="label">{{ label() }}</label>
+    }
+    <div class="wrapper" [class.disabled]="disabled()" [class.compact]="compact()" [class.hasError]="!!error()">
+        <button
+            type="button"
+            class="countryBtn"
+            [disabled]="disabled()"
+            (click)="toggle()"
+            aria-haspopup="listbox"
+            [attr.aria-expanded]="isOpen()"
+            [attr.aria-label]="'Country code: ' + country().name"
+        >
+            <img [src]="flagUrl(country().code)" [alt]="country().name" width="20" height="14" class="flagImg" />
+            <span class="dialCode">{{ country().dial }}</span>
+            <svg [appIcon]="'ArrowDown01Icon'" [size]="14" class="chevron"></svg>
+        </button>
+        <input
+            #field
+            [id]="inputId()"
+            name="mobileNo"
+            type="tel"
+            inputmode="numeric"
+            class="phoneInput"
+            autocomplete="tel-national"
+            [attr.placeholder]="placeholder()"
+            [required]="required()"
+            [attr.maxlength]="country().max"
+            [disabled]="disabled()"
+            [value]="number()"
+            [attr.aria-invalid]="error() ? true : null"
+            (input)="onInput($event)"
+            (blur)="blurred.emit()"
+        />
+    </div>
+    @if (error()) {
+        <span class="error" role="alert">{{ error() }}</span>
+    }
+
+    <ul class="countryList" [class.show]="isOpen()" role="listbox">
+        <li class="searchRow">
+            <input
+                type="text"
+                class="search"
+                placeholder="Search country or code"
+                autocomplete="off"
+                [value]="query()"
+                (input)="onSearch($event)"
+            />
+        </li>
+        @for (item of filteredCountries(); track item.code) {
+            <li
+                class="countryItem"
+                role="option"
+                [class.selected]="item.code === country().code"
+                [attr.aria-selected]="item.code === country().code"
+                (click)="select(item)"
+            >
+                <img [src]="flagUrl(item.code)" [alt]="item.name" width="20" height="14" class="flagImg" />
+                <span class="countryName">{{ item.name }}</span>
+                <span class="countryDial">{{ item.dial }}</span>
+            </li>
+        } @empty {
+            <li class="noResults">No countries found</li>
+        }
+    </ul>
+</div>

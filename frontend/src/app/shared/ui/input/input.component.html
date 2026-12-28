@@ -1,0 +1,75 @@
+<div class="field">
+    @if (label()) {
+        <label [attr.for]="id" class="label">{{ label() }}@if (requiredMark()) {<span class="requiredMark"> *</span>}</label>
+    }
+    <div class="inputWrapper">
+        @if (leftImage()) {
+            <span class="leftIcon" aria-hidden="true">
+                <img
+                    [src]="leftImage()!"
+                    [alt]="leftImageAlt()"
+                    width="20"
+                    height="14"
+                    style="border-radius: 2px; object-fit: cover; box-shadow: 0 0 1px rgba(0, 0, 0, 0.3); display: block"
+                />
+            </span>
+        } @else if (leftText()) {
+            <span class="leftIcon" aria-hidden="true">
+                <span style="font-size: 13px; font-weight: 500; color: var(--text-primary)">{{ leftText() }}</span>
+            </span>
+        } @else if (leftIcon()) {
+            <span class="leftIcon" aria-hidden="true">
+                <svg [appIcon]="leftIcon()!" [size]="iconSize()"></svg>
+            </span>
+        }
+        <input
+            #field
+            [id]="id"
+            [class]="
+                'input' +
+                (leftIcon() || leftText() || leftImage() ? ' input--withLeftIcon' : '') +
+                (rightIcon() ? ' input--withRightIcon' : '') +
+                (error() ? ' input--error' : '') +
+                (locked() ? ' input--locked' : '') +
+                (inputClass() ? ' ' + inputClass() : '')
+            "
+            [attr.type]="type()"
+            [attr.name]="name()"
+            [attr.placeholder]="placeholder()"
+            [attr.autocomplete]="autocomplete()"
+            [attr.inputmode]="inputmode()"
+            [attr.maxlength]="maxlength()"
+            [attr.aria-invalid]="error() ? true : null"
+            [attr.aria-describedby]="error() ? id + '-error' : hint() ? id + '-hint' : null"
+            [required]="required()"
+            [readOnly]="readonly()"
+            [disabled]="isDisabled() || disabledInput()"
+            [value]="value()"
+            (input)="onInput($event)"
+            (blur)="onBlur($event)"
+            (focus)="focused.emit($event)"
+            (keydown)="keyDown.emit($event)"
+            (paste)="pasted.emit($event)"
+            (click)="clicked.emit($event)"
+        />
+        @if (rightIcon()) {
+            <button
+                type="button"
+                class="rightAction"
+                [class.rightAction--hoverOnly]="showRightIconOnHoverOnly()"
+                (click)="rightIconClick.emit()"
+                [attr.aria-label]="rightIconAriaLabel() ?? 'Toggle action'"
+                tabindex="-1"
+                [disabled]="isDisabled()"
+            >
+                <svg [appIcon]="rightIcon()!" [size]="iconSize()"></svg>
+            </button>
+        }
+    </div>
+    @if (error()) {
+        <span [id]="id + '-error'" class="error" role="alert">{{ error() }}</span>
+    }
+    @if (hint() && !error()) {
+        <span [id]="id + '-hint'" class="hint">{{ hint() }}</span>
+    }
+</div>

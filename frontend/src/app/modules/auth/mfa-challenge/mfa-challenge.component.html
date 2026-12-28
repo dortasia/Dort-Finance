@@ -1,0 +1,124 @@
+<header class="cardHeader">
+    <a routerLink="/login" class="logoLink" aria-label="Dort Finance Home">
+    <img src="/app_logo/dort-finance-black-base.svg" alt="Dort Finance" width="147" height="37" />
+</a>
+    <div class="headerSwitch">
+    @if (activeMethod() === 'totp') {
+    <button type="button" (click)="setMethod('methods')" class="headerSwitchLink" style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0">Different method</button>
+} @else {
+    <button type="button" (click)="setMethod('totp')" class="headerSwitchLink" style="background: none; border: none; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0">Use Authenticator Code</button>
+}
+</div>
+</header>
+<main class="cardCenter">
+    <div class="formBox">
+    @if (activeMethod() === 'methods') {
+    <h1 class="formTitle">Try Different Method</h1>
+    <p class="formSubtitle" style="margin-bottom: 32px">Try to Login With Different Method using the following Options</p>
+    <div class="methodList">
+        <button type="button" (click)="setMethod('mobile')" class="methodItem">
+        <span class="methodIcon">
+        <img src="/app_logo/dort-finance-colour-logo.svg" alt="Dort Finance Mobile" width="24" height="24" />
+    </span>
+        <span class="methodText">Dort Finance Mobile</span>
+    </button>
+        <button type="button" (click)="setMethod('totp')" style="background: none; border: none; color: var(--text-secondary, #64748b); font-size: 13.5px; font-weight: 500; cursor: pointer; padding: 8px; font-family: inherit; text-align: center; margin-top: 8px">Use Authenticator 6-Digit Code instead</button>
+    </div>
+} @else {
+    <h1 class="formTitle">Two-Factor Authentication</h1>
+    <p class="formSubtitle">{{ (activeMethod() === 'mobile') ? 'Approve the sign-in request on your Dort Finance Mobile app.' : ((activeMethod() === 'recovery') ? 'Enter your 8-character Authenticator Recovery Key to continue.' : 'Enter the 6-digit code from your authenticator app to continue.') }}</p>
+    @if (!initialized()) {
+        <div style="text-align: center; margin-top: 40px; color: var(--text-secondary)">Loading...</div>
+    } @else if (activeMethod() === 'recovery') {
+        <form ngNoForm (submit)="handleVerifyRecoveryKey($event)" class="formBody" noValidate>
+            @if (error()) {
+            <div class="formAlert formAlert--error" role="alert" style="margin-bottom: 20px">
+                <svg appIcon="Alert01Icon" [size]="18" class="alertIcon"></svg>
+                <span>{{ error() }}</span>
+            </div>
+        }
+            @if (success()) {
+            <div class="formAlert formAlert--success" role="alert" style="margin-bottom: 20px">
+                <svg appIcon="CheckmarkCircle02Icon" [size]="18" class="alertIcon"></svg>
+                <span>{{ success() }}</span>
+            </div>
+        }
+            <app-input label="Authenticator Recovery Key" type="text" name="recoveryCode" placeholder="e.g. 8B4F-29A2" leftIcon="Key01Icon" [required]="true" maxlength="9" [ngModel]="recoveryCode()" (ngModelChange)="onRecoveryInput($event)" [disabled]="loading() || !!success()" class="recoveryKeyInput"></app-input>
+            <button appButton type="submit" variant="primary" pill fullWidth [loading]="loading()" [disabled]="(loading() || (!recoveryCode().trim())) || !!success()" style="margin-top: 24px">Verify</button>
+            <button type="button" (click)="setMethod('totp')" style="background: none; border: none; color: var(--color-primary-600, #2563eb); font-size: 13.5px; font-weight: 500; cursor: pointer; padding: 8px; font-family: inherit; text-align: center; margin-top: 10px">Use Authenticator 6-Digit Code instead</button>
+        </form>
+    } @else if (activeMethod() === 'mobile') {
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px; width: 100%">
+            @if (error()) {
+            <div class="formAlert formAlert--error" role="alert">
+                <svg appIcon="Alert01Icon" [size]="18" class="alertIcon"></svg>
+                <span>{{ error() }}</span>
+            </div>
+        }
+            @if (success()) {
+            <div class="formAlert formAlert--success" role="alert">
+                <svg appIcon="CheckmarkCircle02Icon" [size]="18" class="alertIcon"></svg>
+                <span>{{ success() }}</span>
+            </div>
+        }
+            <div style="display: flex; align-items: center; justify-content: center; padding: 20px 0 8px 0">
+            <div style="width: 64px; height: 64px; border-radius: 16px; background-color: #eff6ff; border: 1px solid #bfdbfe; color: var(--color-primary-600, #2563eb); display: flex; align-items: center; justify-content: center">
+            <svg appIcon="SmartPhone01Icon" [size]="32"></svg>
+        </div>
+        </div>
+            @switch (mobileState()) {
+                @case ('waiting') {
+                    <p style="text-align: center; font-size: 14px; color: var(--text-secondary); margin: 0 0 8px 0" id="mobile-waiting">Request sent. Open the <strong>Dort Finance</strong> page on your phone and tap <strong>Approve</strong> to verify your login. This screen continues by itself.</p>
+                }
+                @case ('denied') {
+                    <p style="text-align: center; font-size: 14px; color: #b91c1c; margin: 0 0 8px 0" id="mobile-denied">The sign-in was denied on your phone. If this was you, tap Resend and approve it.</p>
+                }
+                @case ('expired') {
+                    <p style="text-align: center; font-size: 14px; color: #b45309; margin: 0 0 8px 0" id="mobile-expired">The request expired after 3 minutes. Tap Resend to send a new one.</p>
+                }
+                @case ('sending') {
+                    <p style="text-align: center; font-size: 14px; color: var(--text-secondary); margin: 0 0 8px 0">Sending the request to your phone...</p>
+                }
+            }
+            <button appButton type="button" variant="primary" pill fullWidth [loading]="mobilePromptLoading()" (click)="handleSendMobilePrompt()" [disabled]="mobilePromptLoading() || !!success()" style="margin-top: 8px; gap: 8px" id="mobile-resend">
+            <svg appIcon="Notification01Icon" [size]="18"></svg>
+            <span>{{ mobileState() === 'waiting' ? 'Resend Request' : 'Send Request Again' }}</span>
+        </button>
+            <button type="button" (click)="setMethod('totp')" style="background: none; border: none; color: var(--color-primary-600, #2563eb); font-size: 13.5px; font-weight: 500; cursor: pointer; padding: 8px; font-family: inherit; text-align: center; margin-top: 8px">Use Authenticator 6-Digit Code instead</button>
+        </div>
+    } @else {
+        <form ngNoForm (submit)="handleVerifyTotp($event)" class="formBody" noValidate>
+            @if (error()) {
+            <div class="formAlert formAlert--error" role="alert" style="margin-bottom: 20px">
+                <svg appIcon="Alert01Icon" [size]="18" class="alertIcon"></svg>
+                <span>{{ error() }}</span>
+            </div>
+        }
+            @if (success()) {
+            <div class="formAlert formAlert--success" role="alert" style="margin-bottom: 20px">
+                <svg appIcon="CheckmarkCircle02Icon" [size]="18" class="alertIcon"></svg>
+                <span>{{ success() }}</span>
+            </div>
+        }
+            <div class="otpContainer">
+            @for (digit of otp(); track $index; let idx = $index) {
+            <input #otpBox type="text" inputmode="numeric" maxlength="6" [value]="digit" (input)="handleOtpChange(idx, $any($event.target).value)" (keydown)="handleOtpKeyDown(idx, $event)" class="otpInput" [disabled]="loading() || !!success()" />
+        }
+        </div>
+            <button appButton type="submit" variant="primary" pill fullWidth [loading]="loading()" [disabled]="(loading() || (otp().join('').length < 6)) || !!success()" style="margin-top: 24px">Verify</button>
+            <div style="display: flex; justify-content: center; margin-top: 10px">
+            <button type="button" (click)="setMethod('recovery')" style="background: none; border: none; color: var(--color-primary-600, #2563eb); font-size: 13.5px; font-weight: 500; cursor: pointer; padding: 4px; font-family: inherit; text-align: center">Authenticator Recovery Key</button>
+        </div>
+        </form>
+    }
+}
+    <button type="button" (click)="backToLogin()" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: none; border: none; cursor: pointer; font-family: inherit; color: var(--text-secondary); font-size: var(--text-sm); margin-top: 20px; padding: 8px"><svg appIcon="ArrowLeft02Icon" [size]="16"></svg> Back to Login</button>
+</div>
+</main>
+<footer class="cardFooter">
+    <div class="footerLeft">&#64;2026 Dort Finance</div>
+    <div class="footerCenter">Powered by Dort Asia</div>
+    <div class="footerRight"><a href="#terms" class="footerLink" (click)="openTerms($event)">Terms &amp; Conditions</a>   <a href="#support" class="footerLink" (click)="openSupport($event)">Support</a></div>
+</footer>
+
+<app-legal-dialogs [(termsOpen)]="termsOpen" [(supportOpen)]="supportOpen" />

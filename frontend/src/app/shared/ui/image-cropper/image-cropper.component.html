@@ -1,0 +1,21 @@
+<div
+    #container
+    class="container"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp()"
+    (pointercancel)="onPointerUp()"
+    (wheel)="onWheel($event)"
+>
+    <img
+        #img
+        class="media"
+        [src]="image()"
+        alt=""
+        draggable="false"
+        crossorigin="anonymous"
+        [style.transform]="transform()"
+        (load)="onImageLoad()"
+    />
+    <div class="cropArea" [style.width.px]="cropSize()" [style.height.px]="cropSize()"></div>
+</div>

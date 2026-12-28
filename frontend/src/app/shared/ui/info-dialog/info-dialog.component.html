@@ -1,0 +1,18 @@
+<div class="overlay" (click)="close()">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="infoDialogTitle" (click)="$event.stopPropagation()">
+        <header class="header">
+            <img src="/app_logo/dort-finance-black-base.svg" alt="Dort Finance" width="140" height="37" class="logo" />
+            <button type="button" class="closeBtn" aria-label="Close" (click)="close()">
+                <svg [appIcon]="'Cancel01Icon'" [size]="18"></svg>
+            </button>
+        </header>
+
+        <div class="body">
+            <h1 class="title" id="infoDialogTitle">{{ title() }}</h1>
+            @if (subtitle()) {
+                <p class="subtitle">{{ subtitle() }}</p>
+            }
+            <ng-content />
+        </div>
+    </div>
+</div>

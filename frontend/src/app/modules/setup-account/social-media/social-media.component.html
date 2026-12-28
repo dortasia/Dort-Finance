@@ -1,0 +1,73 @@
+<div class="formBox" style="max-width: 600px">
+    <h1 class="title">Setup Your Account</h1>
+    <p class="subtitle">Provide the Details to Onboard your Company</p>
+
+    @if (error) {
+        <div class="error" role="alert" style="margin-bottom: 16px">{{ error }}</div>
+    }
+
+    <div style="text-align: center; margin-bottom: 16px; color: var(--text-secondary); font-size: 14px; font-weight: 500">
+        Company's Social media Accounts
+    </div>
+
+    <div class="socialGrid">
+        @for (network of networks; track network.id; let i = $index) {
+            <div
+                class="socialCard"
+                [class.hasValue]="hasValue(network.id)"
+                [class.error]="hasError(network.id)"
+                (click)="startEditing(network.id, i)"
+            >
+                <div class="socialIconWrapper">
+                    <img
+                        [src]="network.logoSrc"
+                        [alt]="network.label"
+                        [attr.width]="network.width"
+                        [attr.height]="network.height"
+                        style="object-fit: contain"
+                    />
+                </div>
+
+                <div class="socialCardContent">
+                    <!-- Name display -->
+                    <div
+                        class="socialName"
+                        [class.editing]="editingId === network.id"
+                        [class.errorText]="hasError(network.id)"
+                    >
+                        {{ hasError(network.id) ? 'Invalid ' + network.label + ' Link' : network.label }}
+                        @if (hasValue(network.id) && editingId !== network.id && isValid(network.id)) {
+                            <svg appIcon="CheckmarkCircle02Icon" [size]="20" class="tickIcon"></svg>
+                        }
+                        @if (hasError(network.id)) {
+                            <svg appIcon="Alert01Icon" [size]="20" class="errorIcon"></svg>
+                        }
+                    </div>
+
+                    <!-- Input display -->
+                    <div class="socialInputWrapper" [class.editing]="editingId === network.id">
+                        <input
+                            #socialInput
+                            type="url"
+                            class="socialInput"
+                            [placeholder]="'Paste your ' + network.label + ' profile Link'"
+                            [value]="value(network.id)"
+                            (input)="onInput(network.id, $any($event.target).value)"
+                            (blur)="editingId = null"
+                            (keydown)="onKey($event)"
+                        />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="formActions" style="justify-content: center; gap: 16px; margin-top: 32px">
+        <button appButton type="button" variant="secondary" pill class="nextBtn" (click)="go('/setup-account/employees')">
+            Back
+        </button>
+        <button appButton type="button" pill class="nextBtn" (click)="next()" [disabled]="isPending">
+            {{ isPending ? 'Saving...' : 'Next' }}
+        </button>
+    </div>
+</div>

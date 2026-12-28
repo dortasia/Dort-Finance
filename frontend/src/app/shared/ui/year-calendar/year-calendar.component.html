@@ -1,0 +1,96 @@
+<div class="calendarContainer">
+    <!-- 1. Days view -->
+    @if (viewMode() === 'days') {
+        <div class="header">
+            <button type="button" class="monthYearBtn" (click)="viewMode.set('years')" aria-label="Select month and year">
+                <span>{{ monthYear() }}</span>
+                <svg appIcon="ArrowDown01Icon" [size]="16" class="chevronIcon"></svg>
+            </button>
+
+            <div class="navControls">
+                <button type="button" class="navBtn" (click)="prevMonth()" aria-label="Previous month">
+                    <svg appIcon="ArrowLeft01Icon" [size]="16"></svg>
+                </button>
+                <button
+                    type="button"
+                    class="navBtn"
+                    (click)="nextMonth()"
+                    [disabled]="isNextMonthDisabled()"
+                    aria-label="Next month"
+                >
+                    <svg appIcon="ArrowRight01Icon" [size]="16"></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="weekdays">
+            @for (day of weekdays; track day) {
+                <div class="weekday">{{ day }}</div>
+            }
+        </div>
+
+        <div class="daysGrid">
+            @for (day of daysInGrid(); track day.getTime()) {
+                <button
+                    type="button"
+                    class="dayCell"
+                    [class.outside]="!isCurrentMonth(day)"
+                    [class.selected]="isSelected(day)"
+                    [class.today]="isToday(day)"
+                    [disabled]="isFuture(day)"
+                    (click)="pick(day)"
+                    [attr.aria-label]="label(day)"
+                    [attr.aria-pressed]="isSelected(day)"
+                >
+                    {{ dayNumber(day) }}
+                </button>
+            }
+        </div>
+    }
+
+    <!-- 2. Years view -->
+    @if (viewMode() === 'years') {
+        <div class="viewContainer">
+            <div class="viewHeader">
+                <span class="viewTitle">Select Year</span>
+                <button type="button" class="backBtn" (click)="viewMode.set('days')">
+                    <svg appIcon="ArrowLeft01Icon" [size]="14"></svg> Back
+                </button>
+            </div>
+
+            <div class="yearsGrid" #yearsGrid>
+                @for (year of years(); track year) {
+                    <button type="button" class="yearBtn" [class.active]="year === selectedYear()" (click)="pickYear(year)">
+                        {{ year }}
+                    </button>
+                }
+            </div>
+        </div>
+    }
+
+    <!-- 3. Months view -->
+    @if (viewMode() === 'months') {
+        <div class="viewContainer">
+            <div class="viewHeader">
+                <span class="viewTitle">{{ selectedYear() }} — Select Month</span>
+                <button type="button" class="backBtn" (click)="viewMode.set('years')">
+                    <svg appIcon="ArrowLeft01Icon" [size]="14"></svg> Change Year
+                </button>
+            </div>
+
+            <div class="monthsGrid">
+                @for (monthName of months; track monthName; let idx = $index) {
+                    <button
+                        type="button"
+                        class="monthBtn"
+                        [class.active]="isCurrentMonthButton(idx)"
+                        [disabled]="isFutureMonth(idx)"
+                        (click)="pickMonth(idx)"
+                    >
+                        {{ monthName }}
+                    </button>
+                }
+            </div>
+        </div>
+    }
+</div>

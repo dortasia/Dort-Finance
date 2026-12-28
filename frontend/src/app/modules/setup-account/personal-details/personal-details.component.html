@@ -1,0 +1,155 @@
+<div class="formBox">
+    <h1 class="title">Setup Your Account</h1>
+    <p class="subtitle">Provide your Personal Details</p>
+
+    <form class="form" (ngSubmit)="submit()" ngNativeValidate>
+        @if (error) {
+            <div class="error" role="alert">{{ error }}</div>
+        }
+
+        <div class="row">
+            <app-input
+                inputId="firstName"
+                name="firstName"
+                label="First Name"
+                placeholder="Enter first name"
+                [required]="true"
+                [disabled]="isPending"
+                [ngModel]="firstName"
+                (ngModelChange)="onFirstName($event)"
+                [ngModelOptions]="{ standalone: true }"
+                leftIcon="UserIcon"
+            />
+
+            <app-input
+                inputId="lastName"
+                name="lastName"
+                label="Last Name"
+                placeholder="Enter last name"
+                [disabled]="isPending"
+                [ngModel]="lastName"
+                (ngModelChange)="onLastName($event)"
+                [ngModelOptions]="{ standalone: true }"
+                leftIcon="UserIcon"
+            />
+        </div>
+
+        <!-- Designation dropdown -->
+        <div class="fieldGroup">
+            <div class="dropdownContainer" #designationRef>
+                <app-input
+                    inputId="designation"
+                    label="Designation"
+                    [placeholder]="isDesignationManual ? 'Enter your job title or role' : 'Search and select your designation'"
+                    [disabled]="isPending"
+                    [ngModel]="designationQuery"
+                    (ngModelChange)="onDesignationInput($event)"
+                    [ngModelOptions]="{ standalone: true }"
+                    (focused)="onDesignationFocus()"
+                    leftIcon="Briefcase02Icon"
+                    [rightIcon]="isDesignationManual ? 'Cancel01Icon' : 'ArrowDown01Icon'"
+                    (rightIconClick)="onDesignationRightIconClick()"
+                    autocomplete="off"
+                />
+
+                @if (!isDesignationManual) {
+                    <ul class="dropdownList" [class.show]="isDesignationDropdownOpen">
+                        @if (filteredDesignations.length > 0) {
+                            @for (designation of filteredDesignations; track designation) {
+                                <li class="dropdownItem" (click)="selectDesignation(designation)">{{ designation }}</li>
+                            }
+                        } @else {
+                            <li class="noResults">No designations found</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <!-- Nationality dropdown -->
+        <div class="fieldGroup">
+            <div class="dropdownContainer" #nationalityRef>
+                <app-input
+                    inputId="nationality"
+                    label="Nationality"
+                    placeholder="Search and select nationality"
+                    [disabled]="isPending"
+                    [ngModel]="nationalityQuery"
+                    (ngModelChange)="onNationalityInput($event)"
+                    [ngModelOptions]="{ standalone: true }"
+                    (focused)="isNationalityDropdownOpen = true"
+                    [leftImage]="selectedNationality && selectedNationality.code ? flagUrl(selectedNationality) : undefined"
+                    [leftImageAlt]="selectedNationality?.label ?? ''"
+                    [leftIcon]="selectedNationality && selectedNationality.code ? undefined : 'Passport01Icon'"
+                    [rightIcon]="nationalityQuery ? 'Cancel01Icon' : 'ArrowDown01Icon'"
+                    (rightIconClick)="onNationalityRightIconClick()"
+                    autocomplete="off"
+                />
+
+                <ul class="dropdownList" [class.show]="isNationalityDropdownOpen">
+                    @if (filteredNationalities.length > 0) {
+                        @for (item of filteredNationalities; track item.label) {
+                            <li
+                                class="dropdownItem"
+                                (click)="selectNationality(item)"
+                                style="display: flex; align-items: center; gap: 10px"
+                            >
+                                <img
+                                    [src]="flagUrl(item)"
+                                    [alt]="item.label"
+                                    width="20"
+                                    height="14"
+                                    style="border-radius: 2px; object-fit: cover; box-shadow: 0 0 1px rgba(0, 0, 0, 0.3); flex-shrink: 0"
+                                />
+                                <span>{{ item.label }}</span>
+                            </li>
+                        }
+                    } @else {
+                        <li class="noResults">No nationalities found</li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <app-phone-input
+                label="Mobile no"
+                [disabled]="isPending"
+                [country]="phoneCountry"
+                (countryChange)="onPhoneCountryChange($event)"
+                [number]="mobileNo"
+                (numberChange)="onMobileNumberChange($event)"
+            />
+
+            <div class="dropdownContainer" #calendarRef>
+                <app-input
+                    inputId="dobDisplay"
+                    type="text"
+                    [readonly]="true"
+                    label="Date of Birth"
+                    placeholder="Select date of birth"
+                    [disabled]="isPending"
+                    [ngModel]="dobLabel"
+                    [ngModelOptions]="{ standalone: true }"
+                    (clicked)="isCalendarOpen = !isCalendarOpen"
+                    leftIcon="Calendar03Icon"
+                />
+
+                <div class="calendarDropdown" [class.show]="isCalendarOpen">
+                    <app-year-calendar
+                        [selected]="dob ?? undefined"
+                        (selectedChange)="onDateSelected($event)"
+                        [maxDate]="maxDob"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <div class="formActions" style="justify-content: space-between">
+            <button appButton type="button" variant="secondary" pill class="nextBtn" (click)="back()" [disabled]="isPending">
+                Back
+            </button>
+            <button appButton type="submit" pill [loading]="isPending" class="nextBtn">Next</button>
+        </div>
+    </form>
+</div>

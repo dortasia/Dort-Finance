@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "app/*": ["./src/app/*"]
+    },
+    "experimentalDecorators": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "skipLibCheck": true
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+  "files": [
+    "src/main.ts"
+  ]
+}

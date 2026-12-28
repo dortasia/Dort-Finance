@@ -1,0 +1,62 @@
+<div class="formBox" style="max-width: 600px">
+    <h1 class="title">Setup Your Account</h1>
+    <p class="subtitle">Provide the Details to Onboard your Company</p>
+
+    @if (error) {
+        <div class="error" role="alert" style="margin-bottom: 16px">{{ error }}</div>
+    }
+
+    <div style="text-align: center; margin-bottom: 16px; color: var(--text-secondary); font-size: 14px; font-weight: 500">
+        Choose Employee Strength
+    </div>
+
+    @if (!showManualInput) {
+        <div class="employeeGrid">
+            @for (tier of tiers; track tier.id) {
+                <div class="employeeCard" [class.selected]="selectedTier === tier.id" (click)="selectedTier = tier.id">
+                    <div class="employeeIconWrapper">
+                        <svg [appIcon]="tier.icon" [size]="48" [strokeWidth]="1.5"></svg>
+                    </div>
+                    <span class="employeeCardLabel">{{ tier.label }}</span>
+                </div>
+            }
+        </div>
+        <div class="moreLinkContainer">
+            <button type="button" class="moreLink" (click)="useManual()">Manual Entry</button>
+        </div>
+    } @else {
+        <div class="manualInputContainer">
+            <app-input
+                inputId="manualStrength"
+                name="manualStrength"
+                type="number"
+                label="Employee Strength"
+                placeholder="Enter exact number of employees"
+                [(ngModel)]="manualCount"
+                [ngModelOptions]="{ standalone: true }"
+                leftIcon="UserGroup02Icon"
+                [autofocus]="true"
+            />
+            <div class="moreLinkContainer">
+                <button type="button" class="moreLink" (click)="usePresets()">Choose from presets instead</button>
+            </div>
+        </div>
+    }
+
+    <div class="formActions" style="justify-content: space-between">
+        <button
+            appButton
+            type="button"
+            variant="secondary"
+            pill
+            class="nextBtn"
+            (click)="go('/setup-account/personal-details')"
+            [disabled]="isPending"
+        >
+            Back
+        </button>
+        <button appButton type="button" pill class="nextBtn" (click)="next()" [disabled]="!canContinue">
+            {{ isPending ? 'Saving...' : 'Next' }}
+        </button>
+    </div>
+</div>

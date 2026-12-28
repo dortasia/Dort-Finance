@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dort Finanace | Local backend</title>
+    <link rel="stylesheet" href="/_local/dashboard.css">
+    <script src="/_local/dashboard.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <div><p class="brand">Dort Finanace</p><h1>Local backend</h1></div>
+            <button id="refresh" type="button">Refresh</button>
+        </header>
+        <p id="status" role="status">Connecting…</p>
+        <dl id="counts" class="counts" aria-label="Record counts"></dl>
+        <section aria-labelledby="section-title">
+            <div class="controls">
+                <h2 id="section-title">Data explorer</h2>
+                <label>View
+                    <select id="view">
+                        <option>Users</option><option>Onboarding</option><option>Uploads</option>
+                        <option>Payroll</option><option>Requests</option>
+                    </select>
+                </label>
+                <label>Filter <input id="filter" type="search" placeholder="Search displayed rows"></label>
+            </div>
+            <p id="description"></p>
+            <div class="table-scroll">
+                <table aria-labelledby="section-title"><thead id="columns"></thead><tbody id="rows"></tbody></table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "dort-finanace",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "pnpm --filter dort-finanace-frontend start",
+    "dev:backend": "pnpm --filter dort-finanace-backend dev",
+    "build": "pnpm --filter dort-finanace-frontend build"
+  }
+}

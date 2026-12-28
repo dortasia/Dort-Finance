@@ -1,0 +1,98 @@
+<div class="formBox">
+    <h1 class="title">Setup Your Account</h1>
+    <p class="subtitle">Provide the Details to Onboard your Company</p>
+
+    <form class="form" (ngSubmit)="submit()" ngNativeValidate autocomplete="off">
+        @if (error) {
+            <div class="error" role="alert">{{ error }}</div>
+        }
+
+        <app-input
+            inputId="fullName"
+            name="company_name_input"
+            label="Company Name"
+            placeholder="Enter your company name"
+            [required]="true"
+            [disabled]="isPending"
+            [(ngModel)]="companyName"
+            [ngModelOptions]="{ standalone: true }"
+            leftIcon="Building03Icon"
+            autocomplete="off"
+        />
+
+        <app-input
+            inputId="legalName"
+            name="legal_name_input"
+            label="Legal Company Name"
+            placeholder="Enter legal company name"
+            [required]="true"
+            [disabled]="isPending"
+            [(ngModel)]="legalName"
+            [ngModelOptions]="{ standalone: true }"
+            leftIcon="Certificate01Icon"
+            autocomplete="off"
+        />
+
+        <div class="fieldGroup">
+            <div class="dropdownContainer" #dropdownRef>
+                <app-input
+                    inputId="companySector"
+                    name="company_sector_search"
+                    label="Company Sector"
+                    [placeholder]="isSectorManual ? 'Enter your company sector' : 'Search and select your sector'"
+                    [disabled]="isPending"
+                    [ngModel]="sectorQuery"
+                    (ngModelChange)="onSectorInput($event)"
+                    [ngModelOptions]="{ standalone: true }"
+                    (focused)="onSectorFocus()"
+                    leftIcon="Briefcase02Icon"
+                    [rightIcon]="isSectorManual ? 'Cancel01Icon' : 'ArrowDown01Icon'"
+                    (rightIconClick)="onSectorRightIconClick()"
+                    autocomplete="new-password"
+                />
+
+                @if (!isSectorManual) {
+                    <ul class="dropdownList" [class.show]="isSectorDropdownOpen">
+                        @if (filteredSectors.length > 0) {
+                            @for (sector of filteredSectors; track sector) {
+                                <li class="dropdownItem" (click)="selectSector(sector)">{{ sector }}</li>
+                            }
+                        } @else {
+                            <li class="noResults">No sectors found</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+
+        <div class="row">
+            <app-phone-input label="Mobile no" [required]="true" [disabled]="isPending" [(country)]="phoneCountry" [(number)]="mobileNo" />
+
+            <div class="dropdownContainer" #calendarRef>
+                <app-input
+                    inputId="foundedDateDisplay"
+                    type="text"
+                    [readonly]="true"
+                    label="Founded Date"
+                    placeholder="Select founded date"
+                    [disabled]="isPending"
+                    [ngModel]="foundedDateLabel"
+                    [ngModelOptions]="{ standalone: true }"
+                    (clicked)="isCalendarOpen = !isCalendarOpen"
+                    leftIcon="Calendar03Icon"
+                />
+
+                <div class="calendarDropdown" [class.show]="isCalendarOpen">
+                    <app-year-calendar [selected]="foundedDate ?? undefined" (selectedChange)="onDateSelected($event)" />
+                </div>
+            </div>
+        </div>
+
+        <div class="formActions" style="justify-content: center; gap: 16px">
+            <button appButton type="button" variant="secondary" pill class="nextBtn" (click)="back()" [disabled]="isPending">
+                Back
+            </button>
+            <button appButton type="submit" pill [loading]="isPending" class="nextBtn">Next</button>
+        </div>
+    </form>
+</div>

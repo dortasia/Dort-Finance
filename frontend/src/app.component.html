@@ -1,0 +1,167 @@
+<div class="layoutContainer" [class.sidebar-collapsed]="sidebarCollapsed()">
+    <aside class="sidebar" aria-label="Dort Finanace sidebar">
+        <div class="sidebar-header">
+            <a class="brand" href="/" aria-label="Dort Finanace home">
+                <img src="app_logo/dort-finance-white-base.svg" alt="Dort Finanace" width="2676" height="710">
+            </a>
+            <button
+                class="sidebar-toggle"
+                type="button"
+                [attr.aria-expanded]="!sidebarCollapsed()"
+                [attr.aria-label]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+                [title]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+                (click)="sidebarCollapsed.set(!sidebarCollapsed())"
+            >
+                @if (sidebarCollapsed()) {
+                    <span class="brand-mark" aria-hidden="true">
+                        <img src="app_logo/dort-finance-white-base.svg" alt="">
+                    </span>
+                }
+                <svg class="panel-icon" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12C2.5 7.52166 2.5 5.28248 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088Z"/>
+                    <path d="M9 21.5V2.5"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav" aria-label="Categories">
+            <p class="sidebar-label nav-heading" aria-hidden="true">Categories</p>
+            <ul class="sidebar-list">
+                <li>
+                    <a
+                        href="/"
+                        class="sidebar-item nav-item"
+                        [attr.aria-current]="currentCategory() ? null : 'page'"
+                        aria-label="Home"
+                        title="Home"
+                    >
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="m3.5 10 8.5-6.5 8.5 6.5v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/>
+                        </svg>
+                        <span class="sidebar-label">Home</span>
+                    </a>
+                </li>
+                @for (category of categories; track category.id) {
+                    <li>
+                        <button
+                            type="button"
+                            class="sidebar-item nav-item"
+                            [attr.aria-current]="activeCategory() === category.id ? 'page' : null"
+                            [attr.aria-label]="category.label"
+                            [attr.title]="sidebarCollapsed() ? category.label : null"
+                            (click)="selectCategory(category.id)"
+                        >
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                @switch (category.id) {
+                                    @case ('invoices') {
+                                        <rect x="5" y="3" width="14" height="18" rx="2"/>
+                                        <path d="M8 7h8M8 11h3m3 0h2m-8 4h3m3 0h2"/>
+                                    }
+                                    @case ('documents') {
+                                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>
+                                        <path d="M14 3v5h5M8 12h8m-8 4h8"/>
+                                    }
+                                    @case ('expenses') {
+                                        <path d="M6 3.5h12a1 1 0 0 1 1 1V20l-2.3-1.4-2.35 1.4-2.35-1.4-2.35 1.4-2.35-1.4L5 20V4.5a1 1 0 0 1 1-1Z"/>
+                                        <path d="M9 8.5h6M9 12.5h6M9 16.5h3.5"/>
+                                    }
+                                    @case ('employees') {
+                                        <circle cx="9.5" cy="8" r="3.25"/>
+                                        <path d="M3.5 19.5a6 6 0 0 1 12 0"/>
+                                        <circle cx="16.5" cy="9" r="2.25"/>
+                                        <path d="M16.5 14a4.5 4.5 0 0 1 4 4.5"/>
+                                    }
+                                    @case ('bank') {
+                                        <path d="M3.5 9.5 12 4.5l8.5 5H3.5z"/>
+                                        <path d="M6 12v5.5M10 12v5.5M14 12v5.5M18 12v5.5M3.5 20h17"/>
+                                    }
+                                    @case ('payroll') {
+                                        <rect x="3.5" y="5" width="17" height="14" rx="3"/>
+                                        <path d="M7.5 10h9M7.5 14h6"/>
+                                    }
+                                    @case ('assets') {
+                                        <path d="M12 3.5 19.5 7.75v8.5L12 20.5l-7.5-4.25v-8.5z"/>
+                                        <path d="M4.5 7.75 12 12l7.5-4.25M12 12v8.5"/>
+                                    }
+                                    @case ('analytics') {
+                                        <path d="M4 19.5h16"/>
+                                        <rect x="5.5" y="11.5" width="3" height="5.5" rx="0.9"/>
+                                        <rect x="10.5" y="7.5" width="3" height="9.5" rx="0.9"/>
+                                        <rect x="15.5" y="4.5" width="3" height="12.5" rx="0.9"/>
+                                    }
+                                }
+                            </svg>
+                            <span class="sidebar-label">{{ category.label }}</span>
+                        </button>
+                    </li>
+                }
+            </ul>
+        </nav>
+        <div class="bottomSection" role="group" aria-label="Company settings">
+            <button type="button" class="subscriptionRow" aria-label="Subscription" title="Subscription" disabled>
+                <span class="subscriptionLeft">
+                    <svg class="subscriptionIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m12 3.2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9L6.6 20l1-6.1-4.4-4.3 6.1-.9L12 3.2Z"/>
+                    </svg>
+                    <span class="subscriptionLabel">Subscription</span>
+                </span>
+            </button>
+            <button type="button" class="companyCard" aria-label="Company Profile, Dort asia pte ltd" title="Company Profile" disabled>
+                <span class="companyLogoBox" aria-hidden="true"></span>
+                <span class="companyInfo">
+                    <span class="companyName">Dort asia pte ltd</span>
+                    <span class="companySector">IT &amp; Manpower Company</span>
+                </span>
+            </button>
+        </div>
+    </aside>
+    <main class="mainContent">
+        @if (currentCategory(); as category) {
+        <div class="payroll-content">
+        <header>
+            <div>
+                <h1>{{ category.id === 'payroll' ? 'Payroll runs' : category.label }}</h1>
+                <p>{{ category.subtitle }}</p>
+            </div>
+            @if (activeCategory() === 'payroll') {
+                <button type="button" (click)="refresh()" [disabled]="loading()">Refresh</button>
+            }
+        </header>
+
+        @if (activeCategory() === 'payroll') {
+            @if (loading() || failed()) {
+                <p class="state" role="status">{{ loading() ? 'Loading payroll runs?' : 'Could not reach the Dort Finanace API.' }}</p>
+            } @else {
+                <dl class="metrics">
+                    <div><dt>Payroll runs</dt><dd>{{ runs().length }}</dd></div>
+                    <div><dt>Employees</dt><dd>{{ employees() }}</dd></div>
+                    <div><dt>In review</dt><dd>{{ inReview() }}</dd></div>
+                </dl>
+                <section class="register" aria-labelledby="run-list">
+                    <h2 id="run-list">Recent runs</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Run</th><th>Period</th><th>Team</th><th>Employees</th><th>Status</th></tr></thead>
+                            <tbody>
+                                @for (run of runs(); track run.id) {
+                                    <tr><td>{{ run.id }}</td><td>{{ run.period }}</td><td>{{ run.team }}</td>
+                                    <td>{{ run.employees }}</td><td><span [class.in-review]="run.status === 'In review'">{{ run.status }}</span></td></tr>
+                                } @empty {
+                                    <tr><td colspan="5">No payroll runs yet.</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            }
+        } @else {
+            <section class="empty-panel" aria-labelledby="category-view-heading">
+                <h2 id="category-view-heading">{{ category.emptyTitle }}</h2>
+                <p class="empty-copy">{{ category.emptyMessage }}</p>
+            </section>
+        }
+        </div>
+        } @else {
+            <app-xp-home />
+        }
+    </main>
+</div>

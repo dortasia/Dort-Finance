@@ -1,0 +1,120 @@
+@if (isConfirmed) {
+    <div
+        style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            width: 100%;
+            gap: 24px;
+            padding: 40px 20px;
+            text-align: center;
+        "
+    >
+        <app-dash-ring [size]="52" color="#0066FF" [stroke]="3.5" speed="1.2s" />
+        <div style="display: flex; flex-direction: column; gap: 8px">
+            <h2 style="font-size: 20px; font-weight: 600; color: var(--text-primary)">Account Verified!</h2>
+            <p style="font-size: 14px; color: var(--text-secondary)">
+                {{ otpType === 'email' ? 'Redirecting to your workspace...' : 'Setting up your onboarding workspace...' }}
+            </p>
+        </div>
+    </div>
+} @else {
+    <header class="cardHeader">
+        <a routerLink="/login" class="logoLink" aria-label="Dort Finance Home">
+            <img
+                src="/app_logo/dort-finance-black-base.svg"
+                alt="Dort Finance"
+                width="147"
+                height="37"
+            />
+        </a>
+        <a [routerLink]="backLink.path" [queryParams]="backLink.params" class="headerBackLink">
+            <svg appIcon="ArrowLeft02Icon" [size]="18"></svg>
+            <span>Back</span>
+        </a>
+    </header>
+
+    <main class="cardCenter">
+        <div class="formBox">
+            <h1 class="formTitle">Check your Email</h1>
+            <p class="formSubtitle">
+                Please enter the OTP sent to your email address<br />
+                <strong style="color: var(--text-primary); margin-top: 8px; display: inline-block">{{
+                    email
+                }}</strong>
+            </p>
+
+            <form (ngSubmit)="handleSubmit()" novalidate>
+                @if (error) {
+                    <div class="formAlert formAlert--error" role="alert" style="margin-bottom: 20px">
+                        <svg appIcon="Alert01Icon" [size]="18" class="alertIcon"></svg>
+                        <span>{{ error }}</span>
+                    </div>
+                }
+
+                @if (resendSuccess) {
+                    <div class="formAlert formAlert--success" role="status" style="margin-bottom: 20px">
+                        <svg appIcon="CheckmarkCircle02Icon" [size]="18" class="alertIcon"></svg>
+                        <span>{{ resendSuccess }}</span>
+                    </div>
+                }
+
+                <div class="otpContainer">
+                    @for (digit of otp; track $index) {
+                        <input
+                            #otpBox
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="6"
+                            [value]="digit"
+                            (input)="handleChange($index, $any($event.target).value)"
+                            (keydown)="handleKeyDown($index, $event)"
+                            class="otpInput"
+                            [disabled]="loading"
+                        />
+                    }
+                </div>
+
+                <div class="resendContainer">
+                    Didn't receive an OTP
+                    <button
+                        type="button"
+                        class="resendLink"
+                        (click)="handleResend()"
+                        [disabled]="resendTimer > 0 || isResending || loading"
+                    >
+                        @if (isResending) {
+                            <span
+                                style="display: inline-flex; align-items: center; gap: 6px; vertical-align: middle"
+                            >
+                                <app-dash-ring [size]="12" color="var(--text-link)" />
+                                Sending...
+                            </span>
+                        } @else {
+                            Resend
+                            @if (resendTimer > 0) {
+                                : 0:{{ resendTimer.toString().padStart(2, '0') }}
+                            }
+                        }
+                    </button>
+                </div>
+
+                <button appButton type="submit" fullWidth pill [loading]="loading">Confirm</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="cardFooter">
+        <div class="footerLeft">&#64;2026 Dort Finance</div>
+        <div class="footerCenter">Powered by Dort Asia</div>
+        <div class="footerRight">
+            <a href="#terms" class="footerLink" (click)="openTerms($event)">Terms &amp; Conditions</a>
+            &nbsp;|&nbsp;
+            <a href="#support" class="footerLink" (click)="openSupport($event)">Support</a>
+        </div>
+    </footer>
+
+    <app-legal-dialogs [(termsOpen)]="termsOpen" [(supportOpen)]="supportOpen" />
+}
